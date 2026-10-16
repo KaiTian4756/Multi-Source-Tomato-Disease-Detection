@@ -1,0 +1,50 @@
+deep_key,source,source_group,new_split,original_split,image
+internetTLM(23),internet,internetTLM(23) - 副本,test,train,internetTLM(23) - 副本 - 副本_0.jpg
+internetTLM(23),internet,internetTLM(23) - 副本,test,train,internetTLM(23) - 副本 - 副本_1.jpg
+internetTLM(23),internet,internetTLM(23) - 副本,test,train,internetTLM(23) - 副本 - 副本_2.jpg
+internetTLM(23),internet,internetTLM(23) - 副本,test,train,internetTLM(23) - 副本 - 副本_3.jpg
+internetTLM(23),internet,internetTLM(23) - 副本,test,train,internetTLM(23) - 副本 - 副本_4.jpg
+internetTLM(23),internet,internetTLM(23) - 副本,test,val,internetTLM(23) - 副本 - 副本_5.jpg
+internetTLM(23),internet,internetTLM(23) - 副本,test,val,internetTLM(23) - 副本 - 副本_6.jpg
+internetTLM(23),internet,internetTLM(23) - 副本 - 副本,train,train,internetTLM(23) - 副本 - 副本 - 副本_0.jpg
+internetTLM(23),internet,internetTLM(23) - 副本 - 副本,train,train,internetTLM(23) - 副本 - 副本 - 副本_1.jpg
+internetTLM(23),internet,internetTLM(23) - 副本 - 副本,train,test,internetTLM(23) - 副本 - 副本 - 副本_2.jpg
+internetTLM(23),internet,internetTLM(23) - 副本 - 副本,train,val,internetTLM(23) - 副本 - 副本 - 副本_3.jpg
+internetTLM(23),internet,internetTLM(23) - 副本 - 副本,train,train,internetTLM(23) - 副本 - 副本 - 副本_4.jpg
+internetTLM(23),internet,internetTLM(23) - 副本 - 副本,train,train,internetTLM(23) - 副本 - 副本 - 副本_5.jpg
+internetTLM(23),internet,internetTLM(23) - 副本 - 副本,train,train,internetTLM(23) - 副本 - 副本 - 副本_6.jpg
+internetTLM(23),internet,internetTLM(23),train,train,internetTLM(23) - 副本_0.jpg
+internetTLM(23),internet,internetTLM(23),train,train,internetTLM(23) - 副本_1.jpg
+internetTLM(23),internet,internetTLM(23),train,train,internetTLM(23) - 副本_2.jpg
+internetTLM(23),internet,internetTLM(23),train,train,internetTLM(23) - 副本_3.jpg
+internetTLM(23),internet,internetTLM(23),train,train,internetTLM(23) - 副本_4.jpg
+internetTLM(23),internet,internetTLM(23),train,test,internetTLM(23) - 副本_5.jpg
+internetTLM(23),internet,internetTLM(23),train,train,internetTLM(23) - 副本_6.jpg
+internetTLM(23),internet,internetTLM(23),train,train,internetTLM(23)_0.jpg
+internetTLM(23),internet,internetTLM(23),train,train,internetTLM(23)_1.jpg
+internetTLM(23),internet,internetTLM(23),train,train,internetTLM(23)_2.jpg
+internetTLM(23),internet,internetTLM(23),train,test,internetTLM(23)_3.jpg
+internetTLM(23),internet,internetTLM(23),train,test,internetTLM(23)_4.jpg
+internetTLM(23),internet,internetTLM(23),train,train,internetTLM(23)_5.jpg
+internetTLM(23),internet,internetTLM(23),train,train,internetTLM(23)_6.jpg
+internetTSL(10),internet,internetTSL(10),test,test,internetTSL(10) - 副本_0.jpg
+internetTSL(10),internet,internetTSL(10),test,test,internetTSL(10) - 副本_1.jpg
+internetTSL(10),internet,internetTSL(10),test,train,internetTSL(10) - 副本_2.jpg
+internetTSL(10),internet,internetTSL(10),test,train,internetTSL(10) - 副本_3.jpg
+internetTSL(10),internet,internetTSL(10),test,val,internetTSL(10) - 副本_4.jpg
+internetTSL(10),internet,internetTSL(10),test,test,internetTSL(10) - 副本_5.jpg
+internetTSL(10),internet,internetTSL(10),test,train,internetTSL(10) - 副本_6.jpg
+internetTSL(10),internet,internetTSL(10),test,train,internetTSL(10)_0.jpg
+internetTSL(10),internet,internetTSL(10),test,train,internetTSL(10)_1.jpg
+internetTSL(10),internet,internetTSL(10),test,train,internetTSL(10)_2.jpg
+internetTSL(10),internet,internetTSL(10),test,train,internetTSL(10)_3.jpg
+internetTSL(10),internet,internetTSL(10),test,train,internetTSL(10)_4.jpg
+internetTSL(10),internet,internetTSL(10),test,train,internetTSL(10)_5.jpg
+internetTSL(10),internet,internetTSL(10),test,train,internetTSL(10)_6.jpg
+internetTSL(10),internet,internetTSL(10) - 副本,train,train,internetTSL(10) - 副本 - 副本_0.jpg
+internetTSL(10),internet,internetTSL(10) - 副本,train,test,internetTSL(10) - 副本 - 副本_1.jpg
+internetTSL(10),internet,internetTSL(10) - 副本,train,train,internetTSL(10) - 副本 - 副本_2.jpg
+internetTSL(10),internet,internetTSL(10) - 副本,train,test,internetTSL(10) - 副本 - 副本_3.jpg
+internetTSL(10),internet,internetTSL(10) - 副本,train,test,internetTSL(10) - 副本 - 副本_4.jpg
+internetTSL(10),internet,internetTSL(10) - 副本,train,train,internetTSL(10) - 副本 - 副本_5.jpg
+internetTSL(10),internet,internetTSL(10) - 副本,train,train,internetTSL(10) - 副本 - 副本_6.jpg

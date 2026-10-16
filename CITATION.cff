@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code, configuration or split, please cite the paper below and note that the dataset is derived from TomatoIIT."
+title: "DyT-YOLOv12n: TomatoIIT detection experiments (code, split manifests and results)"
+abstract: >-
+  Reproducibility package for a lightweight YOLOv12n-based tomato leaf disease detector.
+  Contains the custom normalization and ablation modules as a patch against ultralytics 8.3.108,
+  the model configurations, the source-aware (leak-free) group split manifests for TomatoIIT, and
+  all per-run training/evaluation results for 3 random seeds.
+type: software
+license: AGPL-3.0-or-later
+keywords:
+  - tomato leaf disease detection
+  - object detection
+  - YOLOv12
+  - Dynamic Tanh
+  - data leakage
+  - group split
+  - reproducibility
+authors:
+  - family-names: "Tian"
+    given-names: "Kai"
+    # affiliation and orcid: fill in before publishing
+  # add co-authors here
+version: "1.0.0"
+date-released: "2026-10-16"
+# repository-code: "https://github.com/<user>/DyT-YOLOv12n"
+# doi: "10.5281/zenodo.<record>"   # add once the dataset/code is archived on Zenodo
+preferred-citation:
+  type: article
+  title: "DyT-YOLOv12n: A Lightweight Detector for Tomato Leaf Diseases in Complex Field Scenes"
+  authors:
+    - family-names: "Tian"
+      given-names: "Kai"
+  # journal / volume / pages / doi to be filled in after acceptance
+  year: 2026

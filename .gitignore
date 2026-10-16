@@ -1,0 +1,61 @@
+# Paths in this file are anchored with a leading "/" wherever an unanchored pattern would
+# accidentally match inside results/ (e.g. "runs_*/" must not match "results/runs_group_split_v5/").
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+
+# ---------- Model weights ----------
+*.pt
+*.pth
+*.onnx
+*.engine
+*.torchscript
+weights/
+**/weights/
+
+# ---------- Training output produced locally (never the shipped snapshot) ----------
+/runs/
+/runs_*/
+/runs_group_split_v5/
+wandb/
+*.tfevents.*
+/logs/
+
+# ---------- Dataset ----------
+# Images are distributed separately (docs/DATASET.md); the manifests ARE tracked.
+/dataset/
+/datasets/
+/datasets_*/
+*.npy
+*.cache
+
+# ---------- Bulk montages / disk-cache artefacts inside run directories ----------
+**/train_batch*.jpg
+**/val_batch*.jpg
+**/labels.jpg
+**/labels_correlogram.jpg
+
+# ---------- Server logs ----------
+*.log
+/queue_*.log
+
+# ---------- OS / editor ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# ---------- Keep the shipped evidence despite the patterns above ----------
+!results/
+!results/**
+!data/manifests/
+!data/manifests/**

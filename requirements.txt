@@ -1,0 +1,24 @@
+# Environment used for all reported runs.
+# Python 3.10, CUDA 12.x, single GPU (>= 24 GB VRAM for batch=128 @ imgsz=640).
+#
+# The exact upstream framework version is pinned: the patch in code/patches/ is generated
+# against ultralytics 8.3.108 and is not guaranteed to apply to any other release.
+ultralytics==8.3.108
+
+torch==2.5.1
+torchvision==0.20.1
+
+# Used by training/validation through ultralytics, and directly by the analysis scripts.
+numpy
+pandas
+scipy
+matplotlib
+opencv-python
+pyyaml
+tqdm
+
+# code/tools/verify_pickle.py
+# (no extra dependency)
+
+# Independent verification of per-class metrics and paired statistics
+# (results/summary/*.md are generated from the shipped CSV/JSON, no network access required)

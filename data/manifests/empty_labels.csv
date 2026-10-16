@@ -1,0 +1,110 @@
+new_split,original_split,source,source_group,image,label,annotation
+train,train,Tomato-Village,IMG20220323083148,IMG20220323083148.jpg,IMG20220323083148.txt,IMG20220323083148.xml
+train,train,Tomato-Village,IMG20220323083148,IMG20220323083148_aug1.jpg,IMG20220323083148_aug1.txt,IMG20220323083148_aug1.xml
+train,train,Tomato-Village,IMG20220323083148,IMG20220323083148_aug3.jpg,IMG20220323083148_aug3.txt,IMG20220323083148_aug3.xml
+train,train,Tomato-Village,IMG20220323083148,IMG20220323083148_aug4.jpg,IMG20220323083148_aug4.txt,IMG20220323083148_aug4.xml
+train,train,Tomato-Village,IMG20220323083148,IMG20220323083148_aug5.jpg,IMG20220323083148_aug5.txt,IMG20220323083148_aug5.xml
+train,train,Tomato-Village,IMG20220323083148,IMG20220323083148_aug6.jpg,IMG20220323083148_aug6.txt,IMG20220323083148_aug6.xml
+train,train,Tomato-Village,IMG20220323083151,IMG20220323083151_aug7.jpg,IMG20220323083151_aug7.txt,IMG20220323083151_aug7.xml
+train,train,Tomato-Village,IMG20220323083156,IMG20220323083156_aug1.jpg,IMG20220323083156_aug1.txt,IMG20220323083156_aug1.xml
+train,train,Tomato-Village,IMG20220323083156,IMG20220323083156_aug2.jpg,IMG20220323083156_aug2.txt,IMG20220323083156_aug2.xml
+train,train,Tomato-Village,IMG20220323083156,IMG20220323083156_aug3.jpg,IMG20220323083156_aug3.txt,IMG20220323083156_aug3.xml
+train,train,Tomato-Village,IMG20220323083156,IMG20220323083156_aug4.jpg,IMG20220323083156_aug4.txt,IMG20220323083156_aug4.xml
+train,train,Tomato-Village,IMG20220323083156,IMG20220323083156_aug5.jpg,IMG20220323083156_aug5.txt,IMG20220323083156_aug5.xml
+train,train,Tomato-Village,IMG20220323083156,IMG20220323083156_aug6.jpg,IMG20220323083156_aug6.txt,IMG20220323083156_aug6.xml
+train,train,Tomato-Village,IMG20220323083156,IMG20220323083156_aug7.jpg,IMG20220323083156_aug7.txt,IMG20220323083156_aug7.xml
+val,train,Tomato-Village,IMG20220323083707,IMG20220323083707_aug7.jpg,IMG20220323083707_aug7.txt,IMG20220323083707_aug7.xml
+test,train,Tomato-Village,IMG20220324084339,IMG20220324084339_aug7.jpg,IMG20220324084339_aug7.txt,IMG20220324084339_aug7.xml
+train,train,Tomato-Village,IMG20220324084351,IMG20220324084351.jpg,IMG20220324084351.txt,IMG20220324084351.xml
+train,train,Tomato-Village,IMG20220324084351,IMG20220324084351_aug2.jpg,IMG20220324084351_aug2.txt,IMG20220324084351_aug2.xml
+train,train,Tomato-Village,IMG20220324084351,IMG20220324084351_aug3.jpg,IMG20220324084351_aug3.txt,IMG20220324084351_aug3.xml
+train,train,Tomato-Village,IMG20220324084351,IMG20220324084351_aug4.jpg,IMG20220324084351_aug4.txt,IMG20220324084351_aug4.xml
+train,train,Tomato-Village,IMG20220324084351,IMG20220324084351_aug5.jpg,IMG20220324084351_aug5.txt,IMG20220324084351_aug5.xml
+train,train,Tomato-Village,IMG20220324084351,IMG20220324084351_aug7.jpg,IMG20220324084351_aug7.txt,IMG20220324084351_aug7.xml
+train,train,Tomato-Village,IMG20220324084503,IMG20220324084503_aug3.jpg,IMG20220324084503_aug3.txt,IMG20220324084503_aug3.xml
+train,train,Tomato-Village,IMG20220324084503,IMG20220324084503_aug7.jpg,IMG20220324084503_aug7.txt,IMG20220324084503_aug7.xml
+train,train,Tomato-Village,IMG20220324084727,IMG20220324084727_aug7.jpg,IMG20220324084727_aug7.txt,IMG20220324084727_aug7.xml
+train,train,Tomato-Village,IMG20220324085214,IMG20220324085214.jpg,IMG20220324085214.txt,IMG20220324085214.xml
+train,train,Tomato-Village,IMG20220324085214,IMG20220324085214_aug1.jpg,IMG20220324085214_aug1.txt,IMG20220324085214_aug1.xml
+train,train,Tomato-Village,IMG20220324085214,IMG20220324085214_aug2.jpg,IMG20220324085214_aug2.txt,IMG20220324085214_aug2.xml
+train,train,Tomato-Village,IMG20220324085214,IMG20220324085214_aug3.jpg,IMG20220324085214_aug3.txt,IMG20220324085214_aug3.xml
+train,train,Tomato-Village,IMG20220324085214,IMG20220324085214_aug4.jpg,IMG20220324085214_aug4.txt,IMG20220324085214_aug4.xml
+train,train,Tomato-Village,IMG20220324085214,IMG20220324085214_aug5.jpg,IMG20220324085214_aug5.txt,IMG20220324085214_aug5.xml
+train,train,Tomato-Village,IMG20220324085214,IMG20220324085214_aug6.jpg,IMG20220324085214_aug6.txt,IMG20220324085214_aug6.xml
+train,train,Tomato-Village,IMG20220324085818,IMG20220324085818_aug3.jpg,IMG20220324085818_aug3.txt,IMG20220324085818_aug3.xml
+train,train,Tomato-Village,IMG20220324085818,IMG20220324085818_aug7.jpg,IMG20220324085818_aug7.txt,IMG20220324085818_aug7.xml
+train,train,Tomato-Village,IMG20220324091217,IMG20220324091217_aug7.jpg,IMG20220324091217_aug7.txt,IMG20220324091217_aug7.xml
+train,train,Tomato-Village,IMG20220324093129,IMG20220324093129_aug7.jpg,IMG20220324093129_aug7.txt,IMG20220324093129_aug7.xml
+train,train,Tomato-Village,IMG20220324093328,IMG20220324093328_aug7.jpg,IMG20220324093328_aug7.txt,IMG20220324093328_aug7.xml
+train,train,Tomato-Village,IMG20220324093736,IMG20220324093736.jpg,IMG20220324093736.txt,IMG20220324093736.xml
+train,train,Tomato-Village,IMG20220324093736,IMG20220324093736_aug1.jpg,IMG20220324093736_aug1.txt,IMG20220324093736_aug1.xml
+train,train,Tomato-Village,IMG20220324093736,IMG20220324093736_aug2.jpg,IMG20220324093736_aug2.txt,IMG20220324093736_aug2.xml
+train,train,Tomato-Village,IMG20220324093736,IMG20220324093736_aug4.jpg,IMG20220324093736_aug4.txt,IMG20220324093736_aug4.xml
+train,train,Tomato-Village,IMG20220324093736,IMG20220324093736_aug6.jpg,IMG20220324093736_aug6.txt,IMG20220324093736_aug6.xml
+train,train,Tomato-Village,IMG20220324093736,IMG20220324093736_aug7.jpg,IMG20220324093736_aug7.txt,IMG20220324093736_aug7.xml
+train,train,Tomato-Village,IMG20220325092445,IMG20220325092445_aug7.jpg,IMG20220325092445_aug7.txt,IMG20220325092445_aug7.xml
+train,train,Tomato-Village,IMG20220325092750,IMG20220325092750_aug7.jpg,IMG20220325092750_aug7.txt,IMG20220325092750_aug7.xml
+train,train,Tomato-Village,IMG20220325092926,IMG20220325092926_aug7.jpg,IMG20220325092926_aug7.txt,IMG20220325092926_aug7.xml
+train,train,Tomato-Village,Jaipur_Pots (141),Jaipur_Pots (141)_aug7.jpg,Jaipur_Pots (141)_aug7.txt,Jaipur_Pots (141)_aug7.xml
+train,train,Tomato-Village,Jaipur_Pots (146),Jaipur_Pots (146).jpg,Jaipur_Pots (146).txt,Jaipur_Pots (146).xml
+train,train,Tomato-Village,Jaipur_Pots (146),Jaipur_Pots (146)_aug1.jpg,Jaipur_Pots (146)_aug1.txt,Jaipur_Pots (146)_aug1.xml
+train,train,Tomato-Village,Jaipur_Pots (146),Jaipur_Pots (146)_aug2.jpg,Jaipur_Pots (146)_aug2.txt,Jaipur_Pots (146)_aug2.xml
+train,train,Tomato-Village,Jaipur_Pots (146),Jaipur_Pots (146)_aug3.jpg,Jaipur_Pots (146)_aug3.txt,Jaipur_Pots (146)_aug3.xml
+train,train,Tomato-Village,Jaipur_Pots (146),Jaipur_Pots (146)_aug4.jpg,Jaipur_Pots (146)_aug4.txt,Jaipur_Pots (146)_aug4.xml
+train,train,Tomato-Village,Jaipur_Pots (146),Jaipur_Pots (146)_aug5.jpg,Jaipur_Pots (146)_aug5.txt,Jaipur_Pots (146)_aug5.xml
+train,train,Tomato-Village,Jaipur_Pots (146),Jaipur_Pots (146)_aug6.jpg,Jaipur_Pots (146)_aug6.txt,Jaipur_Pots (146)_aug6.xml
+train,train,Tomato-Village,Jaipur_Pots (146),Jaipur_Pots (146)_aug7.jpg,Jaipur_Pots (146)_aug7.txt,Jaipur_Pots (146)_aug7.xml
+train,train,Tomato-Village,Jaipur_Pots (150),Jaipur_Pots (150).jpg,Jaipur_Pots (150).txt,Jaipur_Pots (150).xml
+train,train,Tomato-Village,Jaipur_Pots (150),Jaipur_Pots (150)_aug1.jpg,Jaipur_Pots (150)_aug1.txt,Jaipur_Pots (150)_aug1.xml
+train,train,Tomato-Village,Jaipur_Pots (150),Jaipur_Pots (150)_aug2.jpg,Jaipur_Pots (150)_aug2.txt,Jaipur_Pots (150)_aug2.xml
+train,train,Tomato-Village,Jaipur_Pots (150),Jaipur_Pots (150)_aug3.jpg,Jaipur_Pots (150)_aug3.txt,Jaipur_Pots (150)_aug3.xml
+train,train,Tomato-Village,Jaipur_Pots (150),Jaipur_Pots (150)_aug4.jpg,Jaipur_Pots (150)_aug4.txt,Jaipur_Pots (150)_aug4.xml
+train,train,Tomato-Village,Jaipur_Pots (150),Jaipur_Pots (150)_aug5.jpg,Jaipur_Pots (150)_aug5.txt,Jaipur_Pots (150)_aug5.xml
+train,train,Tomato-Village,Jaipur_Pots (150),Jaipur_Pots (150)_aug7.jpg,Jaipur_Pots (150)_aug7.txt,Jaipur_Pots (150)_aug7.xml
+train,train,Tomato-Village,Jaipur_Pots (270),Jaipur_Pots (270)_aug7.jpg,Jaipur_Pots (270)_aug7.txt,Jaipur_Pots (270)_aug7.xml
+train,train,Tomato-Village,Jaipur_Pots (301),Jaipur_Pots (301)_aug7.jpg,Jaipur_Pots (301)_aug7.txt,Jaipur_Pots (301)_aug7.xml
+test,train,Tomato-Village,Jaipur_Pots (361),Jaipur_Pots (361)_aug7.jpg,Jaipur_Pots (361)_aug7.txt,Jaipur_Pots (361)_aug7.xml
+val,train,Tomato-Village,Jaipur_Pots (481),Jaipur_Pots (481)_aug7.jpg,Jaipur_Pots (481)_aug7.txt,Jaipur_Pots (481)_aug7.xml
+test,train,Tomato-Village,Jaipur_Pots (49),Jaipur_Pots (49)_aug1.jpg,Jaipur_Pots (49)_aug1.txt,Jaipur_Pots (49)_aug1.xml
+test,train,Tomato-Village,Jaipur_Pots (49),Jaipur_Pots (49)_aug2.jpg,Jaipur_Pots (49)_aug2.txt,Jaipur_Pots (49)_aug2.xml
+test,train,Tomato-Village,Jaipur_Pots (49),Jaipur_Pots (49)_aug3.jpg,Jaipur_Pots (49)_aug3.txt,Jaipur_Pots (49)_aug3.xml
+test,train,Tomato-Village,Jaipur_Pots (49),Jaipur_Pots (49)_aug4.jpg,Jaipur_Pots (49)_aug4.txt,Jaipur_Pots (49)_aug4.xml
+test,train,Tomato-Village,Jaipur_Pots (49),Jaipur_Pots (49)_aug5.jpg,Jaipur_Pots (49)_aug5.txt,Jaipur_Pots (49)_aug5.xml
+test,train,Tomato-Village,Jaipur_Pots (49),Jaipur_Pots (49)_aug6.jpg,Jaipur_Pots (49)_aug6.txt,Jaipur_Pots (49)_aug6.xml
+test,train,Tomato-Village,Jaipur_Pots (49),Jaipur_Pots (49)_aug7.jpg,Jaipur_Pots (49)_aug7.txt,Jaipur_Pots (49)_aug7.xml
+train,train,Tomato-Village,Jaipur_Pots (51),Jaipur_Pots (51).jpg,Jaipur_Pots (51).txt,Jaipur_Pots (51).xml
+train,train,Tomato-Village,Jaipur_Pots (51),Jaipur_Pots (51)_aug1.jpg,Jaipur_Pots (51)_aug1.txt,Jaipur_Pots (51)_aug1.xml
+train,train,Tomato-Village,Jaipur_Pots (51),Jaipur_Pots (51)_aug3.jpg,Jaipur_Pots (51)_aug3.txt,Jaipur_Pots (51)_aug3.xml
+train,train,Tomato-Village,Jaipur_Pots (51),Jaipur_Pots (51)_aug4.jpg,Jaipur_Pots (51)_aug4.txt,Jaipur_Pots (51)_aug4.xml
+train,train,Tomato-Village,Jaipur_Pots (51),Jaipur_Pots (51)_aug5.jpg,Jaipur_Pots (51)_aug5.txt,Jaipur_Pots (51)_aug5.xml
+val,train,Tomato-Village,Jaipur_Pots (518),Jaipur_Pots (518)_aug7.jpg,Jaipur_Pots (518)_aug7.txt,Jaipur_Pots (518)_aug7.xml
+test,train,Tomato-Village,Jaipur_Pots (536),Jaipur_Pots (536).jpg,Jaipur_Pots (536).txt,Jaipur_Pots (536).xml
+test,train,Tomato-Village,Jaipur_Pots (536),Jaipur_Pots (536)_aug1.jpg,Jaipur_Pots (536)_aug1.txt,Jaipur_Pots (536)_aug1.xml
+test,train,Tomato-Village,Jaipur_Pots (536),Jaipur_Pots (536)_aug2.jpg,Jaipur_Pots (536)_aug2.txt,Jaipur_Pots (536)_aug2.xml
+test,train,Tomato-Village,Jaipur_Pots (536),Jaipur_Pots (536)_aug3.jpg,Jaipur_Pots (536)_aug3.txt,Jaipur_Pots (536)_aug3.xml
+test,train,Tomato-Village,Jaipur_Pots (536),Jaipur_Pots (536)_aug5.jpg,Jaipur_Pots (536)_aug5.txt,Jaipur_Pots (536)_aug5.xml
+test,train,Tomato-Village,Jaipur_Pots (536),Jaipur_Pots (536)_aug6.jpg,Jaipur_Pots (536)_aug6.txt,Jaipur_Pots (536)_aug6.xml
+test,train,Tomato-Village,Jaipur_Pots (536),Jaipur_Pots (536)_aug7.jpg,Jaipur_Pots (536)_aug7.txt,Jaipur_Pots (536)_aug7.xml
+train,train,Tomato-Village,Jaipur_Pots (537),Jaipur_Pots (537)_aug3.jpg,Jaipur_Pots (537)_aug3.txt,Jaipur_Pots (537)_aug3.xml
+train,train,Tomato-Village,Jaipur_Pots (537),Jaipur_Pots (537)_aug7.jpg,Jaipur_Pots (537)_aug7.txt,Jaipur_Pots (537)_aug7.xml
+train,train,Tomato-Village,Jaipur_Pots (614),Jaipur_Pots (614)_aug3.jpg,Jaipur_Pots (614)_aug3.txt,Jaipur_Pots (614)_aug3.xml
+train,train,Tomato-Village,Jodhpur_Land (14),Jodhpur_Land (14)_aug7.jpg,Jodhpur_Land (14)_aug7.txt,Jodhpur_Land (14)_aug7.xml
+train,train,Tomato-Village,Jodhpur_Land (25),Jodhpur_Land (25)_aug7.jpg,Jodhpur_Land (25)_aug7.txt,Jodhpur_Land (25)_aug7.xml
+train,val,Tomato-Village,IMG20220323083148,IMG20220323083148_aug7.jpg,IMG20220323083148_aug7.txt,IMG20220323083148_aug7.xml
+train,val,Tomato-Village,IMG20220323083156,IMG20220323083156.jpg,IMG20220323083156.txt,IMG20220323083156.xml
+train,val,Tomato-Village,IMG20220324084351,IMG20220324084351_aug1.jpg,IMG20220324084351_aug1.txt,IMG20220324084351_aug1.xml
+train,val,Tomato-Village,IMG20220324085214,IMG20220324085214_aug7.jpg,IMG20220324085214_aug7.txt,IMG20220324085214_aug7.xml
+train,val,Tomato-Village,IMG20220325092635,IMG20220325092635_aug7.jpg,IMG20220325092635_aug7.txt,IMG20220325092635_aug7.xml
+train,val,Tomato-Village,Jaipur_Pots (150),Jaipur_Pots (150)_aug6.jpg,Jaipur_Pots (150)_aug6.txt,Jaipur_Pots (150)_aug6.xml
+train,val,Tomato-Village,Jaipur_Pots (319),Jaipur_Pots (319)_aug7.jpg,Jaipur_Pots (319)_aug7.txt,Jaipur_Pots (319)_aug7.xml
+test,val,Tomato-Village,Jaipur_Pots (49),Jaipur_Pots (49).jpg,Jaipur_Pots (49).txt,Jaipur_Pots (49).xml
+train,val,Tomato-Village,Jaipur_Pots (51),Jaipur_Pots (51)_aug7.jpg,Jaipur_Pots (51)_aug7.txt,Jaipur_Pots (51)_aug7.xml
+train,test,Tomato-Village,IMG20220323083148,IMG20220323083148_aug2.jpg,IMG20220323083148_aug2.txt,IMG20220323083148_aug2.xml
+train,test,Tomato-Village,IMG20220324084351,IMG20220324084351_aug6.jpg,IMG20220324084351_aug6.txt,IMG20220324084351_aug6.xml
+train,test,Tomato-Village,IMG20220324093736,IMG20220324093736_aug3.jpg,IMG20220324093736_aug3.txt,IMG20220324093736_aug3.xml
+train,test,Tomato-Village,IMG20220324093736,IMG20220324093736_aug5.jpg,IMG20220324093736_aug5.txt,IMG20220324093736_aug5.xml
+train,test,Tomato-Village,IMG20220325092835,IMG20220325092835_aug7.jpg,IMG20220325092835_aug7.txt,IMG20220325092835_aug7.xml
+train,test,Tomato-Village,Jaipur_Pots (482),Jaipur_Pots (482)_aug7.jpg,Jaipur_Pots (482)_aug7.txt,Jaipur_Pots (482)_aug7.xml
+train,test,Tomato-Village,Jaipur_Pots (51),Jaipur_Pots (51)_aug2.jpg,Jaipur_Pots (51)_aug2.txt,Jaipur_Pots (51)_aug2.xml
+train,test,Tomato-Village,Jaipur_Pots (51),Jaipur_Pots (51)_aug6.jpg,Jaipur_Pots (51)_aug6.txt,Jaipur_Pots (51)_aug6.xml
+test,test,Tomato-Village,Jaipur_Pots (536),Jaipur_Pots (536)_aug4.jpg,Jaipur_Pots (536)_aug4.txt,Jaipur_Pots (536)_aug4.xml

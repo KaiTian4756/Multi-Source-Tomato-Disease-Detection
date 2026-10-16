@@ -1,0 +1,21 @@
+path: /home/sda_1/tiankai/tiankai/yolov10-main/datasets/TomatoIIT_group_split_v5
+train: images/train
+val: images/val
+test: images/test
+nc: 15
+names:
+  0: TEB
+  1: TH
+  2: TLB
+  3: LM
+  4: MD
+  5: ND
+  6: PD
+  7: TSWV
+  8: TBS
+  9: TLM
+  10: TSLS
+  11: TSM
+  12: TTS
+  13: TMV
+  14: TYLCV

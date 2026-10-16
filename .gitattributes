@@ -1,0 +1,21 @@
+# Normalise line endings so the patch and the CSV results stay byte-stable across platforms.
+* text=auto eol=lf
+
+# Patch must never be rewritten by end-of-line conversion, otherwise `git apply` fails.
+*.patch -text
+
+# Binary assets kept as-is.
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pptx binary
+*.docx binary
+
+# CSV must keep LF so that SHA-256 checksums of the manifests stay reproducible.
+*.csv text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf

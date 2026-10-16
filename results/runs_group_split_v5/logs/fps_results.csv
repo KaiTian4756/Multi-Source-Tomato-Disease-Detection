@@ -1,0 +1,9 @@
+run,fps_mean,fps_std,ms_per_img
+baseline_yolov12n_seed0_b128_diskcache,97.7,2.5,10.25
+dyt_yolov12n_seed0_b128_diskcache,87.6,2.2,11.42
+mona_yolov12n_seed0_b128_diskcache,67.2,2.0,14.89
+dfdy_yolov12n_seed0_b128_diskcache,71.4,1.1,14.01
+dym_yolov12n_seed0_b128_diskcache,63.3,0.8,15.80
+dfdym_yolov12n_seed0_b128_diskcache,54.7,1.3,18.28
+dffn_v2_yolov12n_seed0_b128_diskcache,75.5,0.6,13.24
+dfm_v2_yolov12n_seed0_b128_diskcache,57.3,0.6,17.46

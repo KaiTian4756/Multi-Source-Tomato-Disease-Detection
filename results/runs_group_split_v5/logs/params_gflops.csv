@@ -1,0 +1,9 @@
+run,layers,params,GFLOPs
+baseline_yolov12n_seed0_b128_diskcache,272,2570973,6.494873600000001
+dyt_yolov12n_seed0_b128_diskcache,288,2544109,6.023014399999999
+mona_yolov12n_seed0_b128_diskcache,400,2900957,6.6386432
+dfdy_yolov12n_seed0_b128_diskcache,304,2551789,6.0242432
+dym_yolov12n_seed0_b128_diskcache,416,2904045,6.6386432
+dfdym_yolov12n_seed0_b128_diskcache,432,2911725,6.639872
+dffn_v2_yolov12n_seed0_b128_diskcache,304,2551773,6.034073599999999
+dfm_v2_yolov12n_seed0_b128_diskcache,432,2911709,6.649702400000001

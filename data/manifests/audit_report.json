@@ -1,0 +1,89 @@
+{
+  "created_at": "2026-09-07T13:58:22",
+  "seed": 20260907,
+  "source_root": "/home/sda_1/tiankai/tiankai/yolov10-main/datasets/TomatoIIT",
+  "output_root": "/home/sda_1/tiankai/tiankai/yolov10-main/datasets/TomatoIIT_group_split_v5",
+  "records": 22536,
+  "groups": 2949,
+  "split_counts": {
+    "train": {
+      "images": 18036,
+      "labels": 18036,
+      "annotations": 18036,
+      "empty_labels": 88
+    },
+    "val": {
+      "images": 2258,
+      "labels": 2258,
+      "annotations": 2258,
+      "empty_labels": 3
+    },
+    "test": {
+      "images": 2242,
+      "labels": 2242,
+      "annotations": 2242,
+      "empty_labels": 18
+    }
+  },
+  "class_counts": {
+    "train": {
+      "0": 602,
+      "1": 11544,
+      "2": 3705,
+      "3": 85025,
+      "4": 13297,
+      "5": 1359,
+      "6": 897,
+      "7": 25082,
+      "8": 337,
+      "9": 530,
+      "10": 381,
+      "11": 70,
+      "12": 35,
+      "13": 12048,
+      "14": 10401
+    },
+    "val": {
+      "0": 35,
+      "1": 1458,
+      "2": 485,
+      "3": 10568,
+      "4": 1277,
+      "5": 154,
+      "6": 119,
+      "7": 3356,
+      "8": 22,
+      "9": 119,
+      "10": 13,
+      "11": 7,
+      "12": 7,
+      "13": 1546,
+      "14": 1237
+    },
+    "test": {
+      "0": 48,
+      "1": 1552,
+      "2": 457,
+      "3": 11606,
+      "4": 1296,
+      "5": 180,
+      "6": 110,
+      "7": 2959,
+      "8": 35,
+      "9": 35,
+      "10": 54,
+      "11": 7,
+      "12": 7,
+      "13": 1507,
+      "14": 1271
+    }
+  },
+  "cross_split_groups": 0,
+  "notes": [
+    "Source-aware group split; original untouched; hardlinks.",
+    "Randomized group assignment optimized for 80/10/10 image counts and class presence.",
+    "Empty labels retained and flagged."
+  ],
+  "empty_labels_confirmed_background": true,
+  "empty_label_action": "retained as legitimate background images; not removed"
+}
