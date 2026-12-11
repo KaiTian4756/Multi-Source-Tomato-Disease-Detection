@@ -2,7 +2,7 @@
 
 This directory is a new, non-destructive split generated from the original TomatoIIT dataset. The original directory was not modified. Image, label, and XML files are hardlinks to the original files.
 
-- Source groups are keyed by source metadata plus a normalized stem. Normalization removes `_augN`, terminal `_0`–`_6`, and copy suffixes.
+- Source groups are keyed by source metadata plus a normalized stem. Normalization removes `_augN`, terminal `_0`–`_6`, and one copy marker. Chained copy markers leave a small residual near-duplicate rate (0.94 % of test images); see `data/manifests/residual_duplicate_audit.csv` and `docs/LIMITATIONS.md`.
 - A source group is assigned to exactly one of train, val, or test.
 - Target ratio is 80/10/10; actual counts are recorded in `audit_report.json`.
 - `manifest.csv` records every image and its original/new split.

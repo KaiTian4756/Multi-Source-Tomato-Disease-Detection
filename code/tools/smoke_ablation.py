@@ -1,5 +1,5 @@
-# 冒烟测试：9 个消融/归一化基线模型逐一构建 + 前向 + 参数量统计
-# 预期参数量对照表5：DFFN~2.52M, Mona~2.87M, DF-DY~2.52M, DY-M~2.87M, DF-M~2.88M, DF-DY-M~2.88M
+# 冒烟测试：稿件中的 6 个 YOLOv12n 变体逐一构建 + 前向 + 参数量统计
+# 预期参数量（Table 4）：DFFN~2.55M, Mona~2.90M, DF-DY~2.55M, DY-M~2.90M, DF-M~2.91M, DF-DY-M~2.91M
 import torch
 from ultralytics import YOLO
 
@@ -10,9 +10,6 @@ MODELS = [
     "yolo12-A2C2f-DYT-Mona.yaml",
     "yolo12-A2C2f-DFFN-Mona.yaml",
     "yolo12-A2C2f-DFFN-DYT-Mona.yaml",
-    "yolo12-A2C2f-BN.yaml",
-    "yolo12-A2C2f-LN.yaml",
-    "yolo12-A2C2f-RMSNorm.yaml",
 ]
 
 for name in MODELS:

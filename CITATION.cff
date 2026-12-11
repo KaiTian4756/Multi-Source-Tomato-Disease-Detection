@@ -1,35 +1,59 @@
 cff-version: 1.2.0
-message: "If you use this code, configuration or split, please cite the paper below and note that the dataset is derived from TomatoIIT."
-title: "DyT-YOLOv12n: TomatoIIT detection experiments (code, split manifests and results)"
+message: "If you use this code, configuration or split, please cite the manuscript and note that the dataset is derived from multiple public and in-house sources."
+title: "Multi-Source Tomato Disease Detection: Dataset Development and an Enhanced YOLOv12n with DFFN, DyT, and Mona"
 abstract: >-
-  Reproducibility package for a lightweight YOLOv12n-based tomato leaf disease detector.
-  Contains the custom normalization and ablation modules as a patch against ultralytics 8.3.108,
-  the model configurations, the source-aware (leak-free) group split manifests for TomatoIIT, and
-  all per-run training/evaluation results for 3 random seeds.
+  Reproducibility package containing a source-group-aware 22,536-image tomato disease dataset,
+  the custom DFFN/DyT/Mona modules as a patch against ultralytics 8.3.108, the training and
+  evaluation code, and the per-run evidence behind Tables 3-6 of the manuscript.
 type: software
 license: AGPL-3.0-or-later
 keywords:
-  - tomato leaf disease detection
+  - tomato disease detection
+  - multi-source dataset
   - object detection
   - YOLOv12
   - Dynamic Tanh
-  - data leakage
-  - group split
+  - DFFN
+  - Mona
   - reproducibility
 authors:
   - family-names: "Tian"
     given-names: "Kai"
-    # affiliation and orcid: fill in before publishing
-  # add co-authors here
+  - family-names: "Zeng"
+    given-names: "Jiefeng"
+  - family-names: "Chen"
+    given-names: "Ying"
+  - family-names: "Dai"
+    given-names: "Yijue"
+  - family-names: "Wang"
+    given-names: "Xiaoxue"
+  - family-names: "Tang"
+    given-names: "Shigang"
+  - family-names: "Guan"
+    given-names: "Mingxiang"
+  - family-names: "Zou"
+    given-names: "Haixin"
 version: "1.0.0"
-date-released: "2026-10-16"
-# repository-code: "https://github.com/<user>/DyT-YOLOv12n"
-# doi: "10.5281/zenodo.<record>"   # add once the dataset/code is archived on Zenodo
+date-released: "2026-12-11"
+repository-code: "https://github.com/KaiTian4756/Multi-Source-Tomato-Disease-Detection"
 preferred-citation:
   type: article
-  title: "DyT-YOLOv12n: A Lightweight Detector for Tomato Leaf Diseases in Complex Field Scenes"
+  title: "Multi-Source Tomato Disease Detection: Dataset Development and an Enhanced YOLOv12n with DFFN, DyT, and Mona"
   authors:
     - family-names: "Tian"
       given-names: "Kai"
-  # journal / volume / pages / doi to be filled in after acceptance
+    - family-names: "Zeng"
+      given-names: "Jiefeng"
+    - family-names: "Chen"
+      given-names: "Ying"
+    - family-names: "Dai"
+      given-names: "Yijue"
+    - family-names: "Wang"
+      given-names: "Xiaoxue"
+    - family-names: "Tang"
+      given-names: "Shigang"
+    - family-names: "Guan"
+      given-names: "Mingxiang"
+    - family-names: "Zou"
+      given-names: "Haixin"
   year: 2026

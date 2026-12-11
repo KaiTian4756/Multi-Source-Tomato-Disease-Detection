@@ -42,15 +42,4 @@ run_job $CFG/yolo12-A2C2f-DFFN.yaml          dffn_yolov12n_seed2_b128_diskcache 
 run_job $CFG/yolo12-A2C2f-Mona.yaml          mona_yolov12n_seed1_b128_diskcache 1
 run_job $CFG/yolo12-A2C2f-Mona.yaml          mona_yolov12n_seed2_b128_diskcache 2
 
-# ---- Phase 3: 归一化基线 × 3 seeds（9 runs）----
-run_job $CFG/yolo12-A2C2f-BN.yaml            bn_yolov12n_seed0_b128_diskcache 0
-run_job $CFG/yolo12-A2C2f-BN.yaml            bn_yolov12n_seed1_b128_diskcache 1
-run_job $CFG/yolo12-A2C2f-BN.yaml            bn_yolov12n_seed2_b128_diskcache 2
-run_job $CFG/yolo12-A2C2f-LN.yaml            ln_yolov12n_seed0_b128_diskcache 0
-run_job $CFG/yolo12-A2C2f-LN.yaml            ln_yolov12n_seed1_b128_diskcache 1
-run_job $CFG/yolo12-A2C2f-LN.yaml            ln_yolov12n_seed2_b128_diskcache 2
-run_job $CFG/yolo12-A2C2f-RMSNorm.yaml       rmsnorm_yolov12n_seed0_b128_diskcache 0
-run_job $CFG/yolo12-A2C2f-RMSNorm.yaml       rmsnorm_yolov12n_seed1_b128_diskcache 1
-run_job $CFG/yolo12-A2C2f-RMSNorm.yaml       rmsnorm_yolov12n_seed2_b128_diskcache 2
-
 echo "[QUEUE-ALL-DONE] $(date '+%F %T')"

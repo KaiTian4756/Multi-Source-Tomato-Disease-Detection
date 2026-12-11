@@ -1,116 +1,88 @@
-# Reproducing the results
+# Reproducing the reported results
 
 ## 0. Prerequisites
 
-* 1 GPU with ≥ 24 GB VRAM (the runs used `batch=128`, `imgsz=640`, AMP on)
-* Python 3.10, PyTorch 2.5, CUDA 12.x — `requirements.txt`
-* ≈ 20 GB of free disk for the dataset, plus ~10 GB per concurrent run for checkpoints
-* One 300-epoch run takes roughly 24 h; the full 24-run YOLOv12n ablation takes ≈ 3 weeks on a single
-  GPU (several runs early-stop well before epoch 300; the observed range was 101–300 epochs)
+* Ubuntu 24.04; one NVIDIA A100 80 GB GPU per run (four GPUs were used for the extended queue)
+* Python 3.11.13, PyTorch 2.5.1, CUDA 12.x — see `requirements.txt`
+* ≈ 20 GB free disk for the dataset plus ≈ 10 GB per run for checkpoints
+* A 300-epoch run takes roughly one to two days; several runs early-stop before epoch 300
 
 ## 1. Framework and source changes
 
 ```bash
 pip install ultralytics==8.3.108
-git clone <this-repo> && cd DyT-YOLOv12n
+git clone https://github.com/KaiTian4756/Multi-Source-Tomato-Disease-Detection.git
+cd Multi-Source-Tomato-Disease-Detection
 bash scripts/apply_custom_modules.sh
 ```
 
-`apply_custom_modules.sh` locates the installed `ultralytics` package and applies
-`code/patches/0001-custom-modules-vs-ultralytics-8.3.108.patch` with
-`git -c core.autocrlf=false apply -p1`. Without `core.autocrlf=false` on Windows the patch is applied
-with CRLF line endings and the resulting files differ from the reference tree.
+`apply_custom_modules.sh` applies `code/patches/0001-custom-modules-vs-ultralytics-8.3.108.patch` with `git -c core.autocrlf=false apply -p1`. Without `core.autocrlf=false` on Windows the patch acquires CRLF endings and the resulting files differ from the reference tree.
 
-Sanity check before spending GPU time (≈ 10 s):
+Sanity checks before spending GPU time:
 
 ```bash
-python code/tools/smoke_dyt.py          # builds the DyT model, prints parameters/GFLOPs, forwards a tensor
-python code/tools/smoke_ablation.py     # same for DFFN / Mona / combinations / BN / LN / RMSNorm
-python code/tools/verify_pickle.py      # every custom class must be importable from the module (pickle safety)
+python code/tools/smoke_dyt.py
+python code/tools/smoke_ablation.py
+python code/tools/verify_pickle.py
 ```
 
 ## 2. Dataset
 
-Download and verify the split as described in `docs/DATASET.md`, then point the YAML at it. The
-training scripts read the container-path YAML:
-
-```
-/home/tiankai/yolov10-main/datasets/TomatoIIT_group_split_v5/tomatoIIT_group_split_container.yaml
+```bash
+bash scripts/fetch_dataset.sh /path/to/datasets
+bash scripts/verify_dataset.sh /path/to/datasets/TomatoIIT_group_split_v5
 ```
 
-Two constants are hard-coded in the scripts (shipped verbatim as provenance). Adjust them for your
-environment, or keep the same layout:
+The training scripts read the container-path YAML hard-coded as
+`/home/tiankai/yolov10-main/datasets/TomatoIIT_group_split_v5/tomatoIIT_group_split_container.yaml`.
+Adjust that constant and the output `project=` in `code/train/train_one.py`, plus `BASE`/`DATA` in the evaluation scripts, for your filesystem. Launch training from the directory containing the patched `ultralytics` package.
 
-| File | Constant | Value on the reference machine |
-|---|---|---|
-| `code/train/train_one.py` | `data=` | `/home/tiankai/yolov10-main/datasets/TomatoIIT_group_split_v5/tomatoIIT_group_split_container.yaml` |
-| `code/train/train_one.py` | `project=` | `runs_group_split_v5` |
-| `code/eval/eval_test.py`, `code/eval/eval_seed_test.py` | `BASE`, `DATA` | `…/ultralytics-main/runs_group_split_v5`, dataset YAML above |
-| `code/eval/fps_bench.py` | input | run directory passed on the command line |
-
-`code/train/train_one.py` must be launched from the directory that contains the `ultralytics` package
-the patched code lives in, because the model YAMLs reference the custom block names.
-
-## 3. Training a single run
+## 3. Training
 
 ```bash
-cd <repo-root>
-CUDA_VISIBLE_DEVICES=0 python code/train/train_one.py \
-    --model configs/models/yolo12-A2C2f-DFFN-DYT-Mona.yaml \
-    --name  dfdym_yolov12n_seed0_b128_diskcache \
-    --seed  0
+python code/train/train_one.py --model configs/models/yolo12-A2C2f-DFFN-DYT-Mona.yaml \
+    --name dfdym_yolov12n_seed0_b128_diskcache --seed 0
 ```
 
-Outputs land in `runs_group_split_v5/<name>/`: `weights/best.pt`, `weights/last.pt`,
-`results.csv` (one row per epoch), `results.png`, `confusion_matrix*.png`, `args.yaml`.
+The three queues reproduce the reported experiment blocks:
 
-## 4. Test-split evaluation (the numbers in the paper)
+| Queue | Manuscript table |
+|---|---|
+| `code/train/queue_ablation.sh` | Table 4 (initial three-seed ablation) |
+| `code/train/queue_cmp.sh` | Table 3 (compact YOLO detectors) |
+| `code/train/queue_seed45.sh` | Tables 5–6 (extended seeds 3 and 4) |
+
+All queues skip a run whose `weights/best.pt` already exists. Each run writes `results.csv`, `args.yaml`, `results.png` and confusion matrices under `runs_group_split_v5/<name>/`.
+
+## 4. Evaluation and statistics
 
 ```bash
 python code/eval/eval_seed_test.py dfdym_yolov12n_seed0_b128_diskcache
+python code/tools/wrapup_params.py
+python code/tools/seed45_stats.py
 ```
 
-Writes `runs_group_split_v5/<name>_test_summary.txt` (per-class P, R, mAP50, mAP50-95),
-`<name>_test_metrics.json` and `<name>_test_eval/` (PR / P / R / F1 curves, confusion matrices).
+Evaluation writes `<name>_test_summary.txt` (per-class P/R/mAP) and `<name>_test_metrics.json`. `wrapup_params.py` writes `params_gflops.csv`; `seed45_stats.py` recomputes the extended-evaluation means, SDs and paired differences from `results/summary/extended_evaluation.md`.
 
-Both `val` and `test` metrics in the paper come from `best.pt` of the corresponding run — `val` from
-the fitness-best epoch of `results.csv`, `test` from an independent inference pass over the held-out
-split. Full tables: `results/summary/`.
+## 5. Qualitative figures
 
-## 5. Efficiency numbers
+Figs. 9–10 were generated from the selected `dfdym_yolov12n_seed0_b128_diskcache` checkpoint: Fig. 9 overlays detection boxes on held-out test images; Fig. 10 averages the final neck feature tensor across channels and overlays the resulting response map. These are channel-averaged activation maps, not gradient-based attribution.
 
-```bash
-python code/tools/wrapup_params.py         # parameters + GFLOPs for every run -> logs/params_gflops.csv
-python code/eval/fps_bench.py runs_group_split_v5/<run> [more runs ...]   # -> logs/fps_results.csv
-```
-
-`fps_bench.py` deliberately measures **inference only** (no letterboxing, no NMS), which is stated in
-the paper. End-to-end pipeline FPS will be lower; both must not be mixed.
-
-## 6. Reading the shipped results without re-training
-
-Everything reported is in `results/`:
+## 6. Reading the shipped results
 
 ```
-results/runs_group_split_v5/<run>/results.csv                     one row per epoch
-results/runs_group_split_v5/<run>/args.yaml                       the exact hyper-parameters used
-results/runs_group_split_v5/<run>/results.png                     training curves
-results/runs_group_split_v5/<run>_test_summary.txt                per-class AP on the test split
-results/runs_group_split_v5/<run>_test_metrics.json               same, machine-readable
-results/runs_group_split_v5/<run>_test_eval/{PR,P,R,F1}_curve.png evaluation curves
-results/runs_group_split_v5/logs/{fps_results,params_gflops}.csv  efficiency table
-results/summary/*.md                                              aggregated tables and statistics
-results/_aborted_runs/                                            evidence for the OOM-killed run
+results/runs_group_split_v5/<run>/results.csv                 one row per epoch
+results/runs_group_split_v5/<run>/args.yaml                   exact hyperparameters
+results/runs_group_split_v5/<run>_test_summary.txt            per-class test metrics
+results/runs_group_split_v5/<run>_test_metrics.json           machine-readable version
+results/runs_group_split_v5/<run>_test_eval/                  PR/P/R/F1 curves
+results/runs_group_split_v5/logs/params_gflops.csv            complexity table
+results/summary/manuscript_tables.md                          Tables 3–6
+results/summary/extended_evaluation.md                        Tables 5–6 evidence
 ```
 
-`results/summary/phase2_wrapup.md`, `three_seed_integration.md` and `paired_delta_analysis.md` contain
-the seed-wise tables, paired deltas and t-tests that the paper quotes.
+Seed 0 uses short test-summary tags and later seeds use full run names; this is a historical artefact of the two evaluation scripts. Parse the `*_test_metrics.json` files when possible.
 
-## 7. Reproducibility caveats
+## 7. Caveats
 
-* `deterministic=True` was set for every run, but cuDNN cannot guarantee bit-identical training on
-  different hardware/driver combinations; expect small (sub-0.1 pt) deviations rather than exact
-  equality.
-* The reference machine was a single container with a fixed dataset cache (`cache=disk`). Cache layout
-  does not affect the metrics.
-* Per-run wall-clock (`time` column in `results.csv`) is hardware specific.
+`deterministic=True` was set for every run, but cuDNN cannot guarantee bit-identical results across hardware and driver versions. Per-run wall-clock times in `results.csv` are hardware specific. The raw seed-3/4 training directories remain on the reference server; their integrated metrics and statistics are shipped as described in `results/summary/extended_evaluation.md`.
