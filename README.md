@@ -97,12 +97,12 @@ Full tables, per-seed deltas, per-class AP and the statistical tests are in `res
 ```bash
 # 1. Ultralytics 8.3.108 + this repository's source changes
 pip install ultralytics==8.3.108
-git clone <this-repo> && cd DyT-YOLOv12n
+git clone https://github.com/KaiTian4756/Multi-Source-Tomato-Disease-Detection.git && cd Multi-Source-Tomato-Disease-Detection
 bash scripts/apply_custom_modules.sh          # applies code/patches/*.patch to the installed ultralytics tree
 
-# 2. Dataset (see docs/DATASET.md for download options; ~15 GB)
+# 2. Dataset (~15 GB; 8 x 2 GB volumes hosted as Release assets)
+#    https://github.com/KaiTian4756/Multi-Source-Tomato-Disease-Detection/releases/tag/v1.0.0-dataset
 bash scripts/fetch_dataset.sh /path/to/datasets
-bash scripts/verify_dataset.sh /path/to/datasets/TomatoIIT_group_split_v5
 
 # 3. Train one configuration (300 epochs, ~24 h on one RTX 4090-class GPU)
 python code/train/train_one.py --model configs/models/yolo12-A2C2f-DFFN-DYT-Mona.yaml \
@@ -133,7 +133,9 @@ python data/make_group_split.py --validate-manifest data/manifests/manifest.csv 
 python data/check_residual_duplicates.py data/manifests/manifest.csv             # residual duplication audit
 ```
 
-> The dataset itself is derived from TomatoIIT and is **not** stored in this git repository; see `docs/DATASET.md`.
+> The dataset itself is derived from TomatoIIT. It is **not** stored in the git tree; the 14.9 GB payload is
+> distributed as eight 2 GB volumes in the [`v1.0.0-dataset` Release](https://github.com/KaiTian4756/Multi-Source-Tomato-Disease-Detection/releases/tag/v1.0.0-dataset),
+> together with `SHA256SUMS.images.txt` (67,608 entries), `FILELIST.txt` and `METADATA.txt`. See `docs/DATASET.md`.
 
 ## 6. Environment
 
