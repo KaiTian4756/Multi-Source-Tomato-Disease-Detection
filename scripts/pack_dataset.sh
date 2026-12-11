@@ -26,9 +26,12 @@ mkdir -p "$OUTDIR"
 OUTDIR="$(cd "$OUTDIR" && pwd)"
 ARCHIVE="$OUTDIR/tomatoIIT_group_split_v5.tar"
 
-EXCLUDES=(
-  -name '*.npy' -o -name '*.cache' -o -name '*.pt' -o -name '*.pth'
-  -o -name '__pycache__' -o -name '.DS_Store' -o -name 'Thumbs.db'
+# Each term is a separate predicate joined by implicit AND. Do NOT use `-o` here:
+# find's -o has lower precedence than -print0, which silently produced an empty
+# checksum list in the first packaging run.
+FIND_EXCLUDES=(
+  ! -name '*.npy' ! -name '*.cache' ! -name '*.pt' ! -name '*.pth'
+  ! -name '__pycache__' ! -name '.DS_Store' ! -name 'Thumbs.db'
 )
 
 echo "== dataset : $DATASET"
@@ -43,13 +46,13 @@ echo "== 1/4 payload census"
 
 echo
 echo "== 2/4 SHA-256 of every payload file"
-( cd "$DATASET" && find images labels annotations -type f ! "${EXCLUDES[@]}" -print0 \
+( cd "$DATASET" && find images labels annotations -type f "${FIND_EXCLUDES[@]}" -print0 \
     | sort -z | xargs -0 sha256sum ) > "$OUTDIR/SHA256SUMS.images.txt"
 echo "   $(wc -l < "$OUTDIR/SHA256SUMS.images.txt") files hashed"
 
 echo
 echo "== 3/4 file list"
-( cd "$DATASET" && find images labels annotations -type f ! "${EXCLUDES[@]}" -printf '%s\t%p\n' \
+( cd "$DATASET" && find images labels annotations -type f "${FIND_EXCLUDES[@]}" -printf '%s\t%p\n' \
     | sort -k2 ) > "$OUTDIR/FILELIST.txt"
 echo "   sizes recorded"
 
@@ -69,17 +72,21 @@ tar -C "$DATASET" \
 import csv, json, sys
 from pathlib import Path
 root = Path(sys.argv[1])
+manifests = root / "manifests"
 audit_path = root / "audit_report.json"
+if not audit_path.exists():
+    audit_path = manifests / "audit_report.json"
 if audit_path.exists():
     a = json.load(open(audit_path, encoding="utf-8"))
-    print(f"seed           : {a.get('seed')}")
-    print(f"images         : {a.get('records')}   groups: {a.get('groups')}")
-    print(f"cross split gr : {a.get('cross_split_groups')}")
-    for split, c in a.get("split_counts", {}).items():
+    print(f"images         : {a.get('total_images')}   groups: {a.get('groups')}")
+    print(f"all sets match : {a.get('all_sets_match')}")
+    for split, c in a.get("splits", {}).items():
         print(f"  {split:<5}      : {c['images']} images / {c['labels']} labels / {c['annotations']} xml"
-              f" (empty labels: {c['empty_labels']})")
+              f" (empty labels: {c['empty_labels']}, boxes: {c['boxes']})")
 for name in ("manifest.csv", "group_manifest.csv", "empty_labels.csv"):
     p = root / name
+    if not p.exists():
+        p = manifests / name
     if p.exists():
         with open(p, encoding="utf-8") as fh:
             print(f"{name:<15}: {sum(1 for _ in fh) - 1} rows")
