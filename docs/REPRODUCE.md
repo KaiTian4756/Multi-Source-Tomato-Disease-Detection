@@ -85,4 +85,4 @@ Seed 0 uses short test-summary tags and later seeds use full run names; this is 
 
 ## 7. Caveats
 
-`deterministic=True` was set for every run, but cuDNN cannot guarantee bit-identical results across hardware and driver versions. Per-run wall-clock times in `results.csv` are hardware specific. The raw seed-3/4 training directories remain on the reference server; their integrated metrics and statistics are shipped as described in `results/summary/extended_evaluation.md`.
+`deterministic=True` was set for every run, but cuDNN cannot guarantee bit-identical results across hardware and driver versions. Per-run wall-clock times in `results.csv` are hardware specific. Raw seed-3/4 artifacts are shipped alongside the other runs; their integrated metrics and descriptive statistics are in `results/summary/extended_evaluation.md`.

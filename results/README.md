@@ -21,7 +21,7 @@ summary/
 
 * Initial three-seed ablation (8 configurations, Table 4), including the single converged Mona run.
 * Compact YOLO detector comparison (YOLOv8n/9t/10n/11n, YOLOv12n and DFFN+DyT+Mona, Table 3).
-* Extended seeds 3 and 4 for baseline, DFFN+Mona and DFFN+DyT+Mona (Tables 5–6), summarized in `summary/extended_evaluation.md`.
+* Extended seeds 3 and 4 for baseline, DFFN+Mona and DFFN+DyT+Mona (Tables 5–6), with raw artifacts in `runs_group_split_v5/` and a consolidated view in `summary/extended_evaluation.md`.
 
 Excluded from the manuscript and therefore not shipped: BN/LN/RMSNorm normalization baselines, the inference-only FPS benchmark, superseded DFFN/Mona implementations, smoke/legacy hyper-parameter trials and the aborted OOM run.
 

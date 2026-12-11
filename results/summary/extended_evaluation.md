@@ -39,6 +39,6 @@ The manuscript treats these descriptively: consistent direction across four matc
 
 ## Notes
 
-- Raw seed-3/4 training directories remain on the reference server (`runs_group_split_v5/`); the integrated metrics and the statistics code (`../../code/tools/seed45_stats.py`) are shipped here.
+- Raw seed-3/4 artifacts (`args.yaml`, `results.csv`, validation curves, confusion matrices and per-class test summaries) are shipped under `../runs_group_split_v5/{run}/`; checkpoints and montage images are excluded as for the other runs. The statistics code is `../../code/tools/seed45_stats.py`.
 - Table 6 of the manuscript is computed from the per-class test outputs of these four matched baseline/DFFN+DyT+Mona pairs.
 - Mona did not diverge on seeds 3 or 4; its divergence remains a seed-dependent event observed in the initial three-seed ablation.
