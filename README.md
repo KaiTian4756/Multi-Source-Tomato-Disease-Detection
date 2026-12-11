@@ -134,7 +134,7 @@ python data/check_residual_duplicates.py data/manifests/manifest.csv            
 ```
 
 > The dataset itself is derived from TomatoIIT. It is **not** stored in the git tree; the 14.9 GB payload is
-> distributed as eight 2 GB volumes in the [`v1.0.0-dataset` Release](https://github.com/KaiTian4756/Multi-Source-Tomato-Disease-Detection/releases/tag/v1.0.0-dataset),
+> distributed as eight 2 GB volumes (15,002,880,000 B) in the [`v1.0.0-dataset` Release](https://github.com/KaiTian4756/Multi-Source-Tomato-Disease-Detection/releases/tag/v1.0.0-dataset),
 > together with `SHA256SUMS.images.txt` (67,608 entries), `FILELIST.txt` and `METADATA.txt`. See `docs/DATASET.md`.
 
 ## 6. Environment
