@@ -15,8 +15,14 @@ set -euo pipefail
 DATASET="${1:?usage: verify_dataset.sh <dataset_root> [SHA256SUMS.images.txt]}"
 DATASET="$(cd "$DATASET" && pwd)"
 SUMS="${2:-}"
+# Resolve before the checksum subshell changes directory.
+if [[ -n "$SUMS" && -f "$SUMS" ]]; then
+  SUMS="$(cd "$(dirname "$SUMS")" && pwd)/$(basename "$SUMS")"
+fi
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+MANIFEST="$DATASET/manifest.csv"
+[[ -f "$MANIFEST" ]] || MANIFEST="$DATASET/manifests/manifest.csv"
 
 echo "== dataset: $DATASET"
 
@@ -37,9 +43,12 @@ python3 - "$DATASET" <<'PY'
 import json, sys
 from pathlib import Path
 root = Path(sys.argv[1])
-audit = json.load(open(root / "audit_report.json", encoding="utf-8"))
+audit_path = root / "audit_report.json"
+if not audit_path.exists():
+    audit_path = root / "manifests" / "audit_report.json"
+audit = json.load(open(audit_path, encoding="utf-8"))
 ok = True
-for split, expected in audit["split_counts"].items():
+for split, expected in audit["splits"].items():
     for kind, ext in (("images", None), ("labels", ".txt"), ("annotations", ".xml")):
         d = root / kind / split
         n = sum(1 for f in d.iterdir() if f.is_file() and f.suffix != ".npy") if d.is_dir() else 0
@@ -47,18 +56,18 @@ for split, expected in audit["split_counts"].items():
         if flag != "ok":
             ok = False
         print(f"   {split:<5} {kind:<12} {n:>6} (expected {expected[kind]:>6}) {flag}")
-print(f"   cross_split_groups in audit: {audit['cross_split_groups']}")
+print(f"   all_sets_match in audit: {audit.get('all_sets_match')}")
 print("   RESULT:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
 PY
 
 echo
 echo "== 3/3 split consistency (grouping rule + no group crossing a split)"
-python3 "$REPO_ROOT/data/make_group_split.py" --validate-manifest "$DATASET/manifest.csv"
+python3 "$REPO_ROOT/data/make_group_split.py" --validate-manifest "$MANIFEST"
 
 echo
 echo "== residual-duplicate audit (informational; see docs/LIMITATIONS.md §1)"
-python3 "$REPO_ROOT/data/check_residual_duplicates.py" "$DATASET/manifest.csv"
+python3 "$REPO_ROOT/data/check_residual_duplicates.py" "$MANIFEST"
 
 if [[ "$missing" == "1" ]]; then
   echo
