@@ -45,6 +45,30 @@ before training**.
 
 ## 2. Distribution
 
+**Adopted distribution — GitHub Release assets (Option B).** The full payload is published at
+[`v1.0.0-dataset`](https://github.com/KaiTian4756/Multi-Source-Tomato-Disease-Detection/releases/tag/v1.0.0-dataset)
+in the repository
+[`KaiTian4756/Multi-Source-Tomato-Disease-Detection`](https://github.com/KaiTian4756/Multi-Source-Tomato-Disease-Detection):
+
+| Asset | Size / content |
+|---|---|
+| `tomatoIIT_group_split_v5.tar.part-00 … part-07` | 7 × 2,097,152,000 B + 322,816,000 B = 14,905,280,000 B |
+| `SHA256SUMS.images.txt` | 67,608 SHA-256 entries (images + labels + annotations) |
+| `FILELIST.txt` | 67,608 relative paths with byte sizes |
+| `METADATA.txt` | split census from `manifests/audit_report.json` |
+
+One-step download, reassembly and verification:
+
+```bash
+git clone https://github.com/KaiTian4756/Multi-Source-Tomato-Disease-Detection.git
+cd Multi-Source-Tomato-Disease-Detection
+bash scripts/fetch_dataset.sh /path/to/datasets
+```
+
+`fetch_dataset.sh` auto-detects the repository from `origin`; pass `--repo OWNER/NAME --tag TAG` if needed. The
+regenerable `*.npy` disk caches are excluded (§3), and the chained-copy residue disclosed in `LIMITATIONS.md` §1 is
+unchanged by this packaging.
+
 The payload is ≈ 15 GB, which exceeds what a plain `git push` can carry (GitHub blocks files
 > 100 MB and discourages repositories > 1 GB; the free Git LFS quota is 1 GB of storage plus 1 GB of
 monthly bandwidth). Images are therefore **not** committed to this repository. Three workable
@@ -64,9 +88,10 @@ bash scripts/pack_dataset.sh /path/to/TomatoIIT_group_split_v5 ./dataset_upload
 # upload the .tar through the Zenodo web interface, then record the DOI in CITATION.cff and DATASET.md
 ```
 
-### Option B — GitHub Release assets (keeps everything on GitHub)
+### Option B — GitHub Release assets (ADOPTED; keeps everything on GitHub)
 
-Release assets allow 2 GB per file, so the archive is split into fixed-size volumes. The repository
+Release assets allow 2 GB per file, so the archive is split into fixed-size volumes. The release linked above already
+exists; the command below documents how it was produced and is not needed by consumers. The repository
 stays small; the data lives under *Releases → v1.0.0-dataset*.
 
 ```bash
