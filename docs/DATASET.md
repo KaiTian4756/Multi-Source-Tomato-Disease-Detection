@@ -52,7 +52,7 @@ in the repository
 
 | Asset | Size / content |
 |---|---|
-| `tomatoIIT_group_split_v5.tar.part-00 … part-07` | 7 × 2,097,152,000 B + 322,816,000 B = 14,905,280,000 B |
+| `tomatoIIT_group_split_v5.tar.part-00 … part-07` | 7 × 2,097,152,000 B + 322,816,000 B = 15,002,880,000 B |
 | `SHA256SUMS.images.txt` | 67,608 SHA-256 entries (images + labels + annotations) |
 | `FILELIST.txt` | 67,608 relative paths with byte sizes |
 | `METADATA.txt` | split census from `manifests/audit_report.json` |
